@@ -3,6 +3,10 @@
 An asynchronous, tool-aware AI assistant built using LangGraph, Streamlit, and Groq .
 The assistant integrates with a remote Model Context Protocol (MCP) server to manage expenses and supports persistent, resumable chat sessions.
 
+MCP repository:
+
+https://github.com/yaniv-11/.MCP-Expense-Tracker
+
 🎯 Project Overview
 
 This project demonstrates how to build an agentic AI system where an LLM can:
