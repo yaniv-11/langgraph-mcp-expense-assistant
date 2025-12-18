@@ -1,60 +1,128 @@
-# Agentic Expense Assistant
+🧠 Agentic Expense Assistant
 
-A robust, asynchronous chatbot built with **LangGraph**, **Streamlit**, and **Groq (Llama 3.3)**. This agent integrates with a remote **Model Context Protocol (MCP)** server to manage expenses and supports persistent chat sessions.
+An asynchronous, tool-aware AI assistant built using LangGraph, Streamlit, and Groq .
+The assistant integrates with a remote Model Context Protocol (MCP) server to manage expenses and supports persistent, resumable chat sessions.
 
-## 🚀 Features
+🎯 Project Overview
 
-*   **⚡ Asynchronous Architecture**: Fully async event loop using `asyncio` and `LangGraph` for non-blocking performance.
-*   **🛠️ MCP Integration**: Connects to a remote MCP server via SSE to dynamically load and execute tools (e.g., `add_expense`, `list_expenses`).
-*   **🧠 Intelligent Routing**: Uses a custom router node to decide between performing a tool call or chatting normally, with fallback mechanisms.
-*   **💾 Persistent Memory**: SQLite-based checkpointer (`AsyncSqliteSaver`) stores chat history across sessions.
-*   **💬 Chat Interface**: Streamlit UI with a sidebar history manager to create new chats or switch between old ones.
-*   **🛡️ Robust Error Handling**: Includes defensive prompting, schema validation fixes, and model parameter tuning for stability.
+This project demonstrates how to build an agentic AI system where an LLM can:
 
-## 🛠️ Tech Stack
+Decide when to respond conversationally
 
-*   **Framework**: LangGraph, LangChain
-*   **UI**: Streamlit
-*   **LLM**: Groq (Llama-3.3-70b-versatile)
-*   **Protocol**: Model Context Protocol (MCP)
-*   **Database**: SQLite (via aiosqlite)
+Decide when to invoke external tools
 
-## 📦 Installation
+Execute those tools through a remote MCP server
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/yourusername/agentic-expense-assistant.git
-    cd agentic-expense-assistant
-    ```
+Maintain conversation state across sessions
 
-2.  **Create a virtual environment**:
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # On Windows: venv\Scripts\activate
-    ```
+The focus of this project is agent orchestration, tool routing, and persistent memory, rather than model training.
 
-3.  **Install dependencies**:
-    ```bash
-    pip install -r requirements.txt
-    ```
+🧩 What the Assistant Does
 
-4.  **Configure Environment**:
-    Create a `.env` file:
-    ```env
-    GROQ_API_KEY=your_groq_api_key
-    MCP_EXPENSES_BASE_URL=http://127.0.0.1:8000/sse
-    ```
+Accepts natural language expense-related queries
 
-## 🏃‍♂️ Usage
+Routes requests between:
 
-1.  **Start the MCP Server**:
-    Ensure your remote MCP server (expenses) is running at the configured URL.
+normal chat responses
 
-2.  **Run the Chatbot**:
-    ```bash
-    streamlit run streamlit_app.py
-    ```
+MCP tool execution (e.g., expense operations)
 
-## 🤝 Contributing
+Executes tools exposed by a remote MCP server via SSE
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+Stores and restores chat history using SQLite
+
+Allows users to switch between previous chat sessions from the UI
+
+🏗️ Architecture (Implemented)
+Streamlit UI
+     ↓
+LangGraph State Machine
+     ↓
+Router Node
+  ├─ Chat Response
+  └─ MCP Tool Call (SSE)
+          ↓
+   Remote MCP Server
+
+🚀 Implemented Features
+
+Asynchronous execution
+
+Uses asyncio throughout the agent, tool calls, and memory layer
+
+LangGraph-based agent
+
+Explicit state machine with a router node
+
+Conditional branching between chat and tool execution
+
+MCP tool integration
+
+Connects to a remote MCP server over Server-Sent Events (SSE)
+
+Dynamically loads available tools
+
+Executes tools such as adding or listing expenses
+
+Persistent chat memory
+
+Uses AsyncSqliteSaver
+
+Stores messages per chat session
+
+Supports resuming previous conversations
+
+Streamlit chat interface
+
+Chat-style UI
+
+Sidebar for creating and switching chat sessions
+
+Error handling
+
+Handles malformed tool schemas
+
+Fallback behavior when tool execution fails
+
+🛠️ Tech Stack
+Component	Technology
+Agent Framework	LangGraph
+LLM Orchestration	LangChain
+UI	Streamlit
+LLM	Groq (Llama-3.3-70B-Versatile)
+Tool Protocol	Model Context Protocol (MCP)
+Transport	Server-Sent Events (SSE)
+Memory	SQLite (aiosqlite)
+📦 Installation
+git clone https://github.com/yaniv-11/langgraph-mcp-expense-assistant.git
+cd langgraph-mcp-expense-assistant
+
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+pip install -r requirements.txt
+
+🔐 Environment Configuration
+
+Create a .env file:
+
+GROQ_API_KEY=your_groq_api_key
+MCP_EXPENSES_BASE_URL=http://127.0.0.1:8000/sse
+
+▶️ Running the Application
+
+Start the MCP expense server
+The MCP server exposing expense-related tools must be running.
+
+Run the Streamlit app
+
+streamlit run streamlit_app.py
+
+🤝 Contributing
+
+Pull requests are welcome.
+Please open an issue before making major changes.
+
+🧑‍💻 Author
+
+Yaniv
