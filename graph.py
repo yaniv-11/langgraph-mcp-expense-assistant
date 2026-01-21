@@ -31,9 +31,7 @@ graph.add_conditional_edges(
 graph.add_edge("tool_executor", "chatbot")
 graph.add_edge("chatbot", END)
 
-# Export the graph definition but don't compile with sync checkpointer
-# chat_app will be compiled dynamically or we can compile a default one without checkpointer if needed
-# but better to handle it in the app.
+
 
 def get_graph():
     return graph
